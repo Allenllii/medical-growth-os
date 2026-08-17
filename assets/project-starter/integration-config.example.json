@@ -1,0 +1,10 @@
+{
+  "repository": {"provider": "github", "required": true},
+  "project_tracking": {"provider": "linear", "required": false},
+  "knowledge": {"provider": "notion", "required": false},
+  "crm": {"provider": "airtable", "required": false},
+  "database": {"provider": "supabase", "required": false},
+  "analytics": {"provider": "posthog", "required": false},
+  "monitoring": {"provider": "sentry", "required": false},
+  "deployment": {"provider": "vercel", "required": false}
+}

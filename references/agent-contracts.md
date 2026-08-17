@@ -1,62 +1,25 @@
-# Agent contracts
+# Worker and checker contracts
 
-## Dispatch envelope
+Use a bounded worker only when the task can be isolated. Give it the workflow, step, exact input IDs, references, output path, retry number and previous issues.
 
-Give a worker:
-- role and bounded objective;
-- only necessary references;
-- project directory and exact output path;
-- selected state slice and input artifact IDs;
-- previous issues and retry number;
-- maximum batch size and checkpoint interval;
-- return contract.
-
-## Return contract
+Worker return:
 
 ```json
-{
-  "status": "PASS|FAIL|PARTIAL",
-  "step": "step_key",
-  "artifact": "absolute-or-project-relative-path",
-  "processed_ids": [],
-  "cursor": null,
-  "issues": [
-    {"severity":"CRITICAL|MAJOR|MINOR","location":"id/field/line","message":"specific defect","suggested_reset":"step_key"}
-  ],
-  "metrics": {},
-  "next_recommendation": ""
-}
+{"status":"PASS|FAIL|PARTIAL","workflow":"id","step":"id","artifact":"path","processed_ids":[],"cursor":null,"issues":[],"receipts":[],"metrics":{}}
 ```
 
-## Roles
+Issue:
 
-### Strategist
-Defines charter, audience, MVP scope, success tests, owners, and exclusions.
+```json
+{"severity":"CRITICAL|MAJOR|MINOR","location":"file/id/field","message":"specific defect","suggested_reset":"step-id"}
+```
 
-### Intelligence researcher
-Builds source registry and topic backlog; separates trend potential from evidence quality.
+Checker rules:
 
-### Evidence researcher
-Creates claim-level Evidence Cards with applicability, dates, limitations, and citations.
+- read the artifact and verification rules;
+- report issues only;
+- do not repair the artifact in the same pass;
+- do not accept the producer's self-rating;
+- bind PASS to the inspected artifact hash.
 
-### Expert relationship analyst
-Builds expert records and recommendations without initiating contact.
-
-### Interview director
-Produces the interview pack from approved evidence and expert context.
-
-### Content producer
-Creates master and derivative assets without changing evidentiary meaning.
-
-### Compliance checker
-Independently identifies medical, advertising, platform, disclosure, and privacy issues. Does not self-approve.
-
-### Analytics/commercial analyst
-Imports raw performance and touchpoints; distinguishes sourced, assisted, and exposed influence.
-
-### Artifact checker
-Applies verification rules and returns issues only.
-
-## Partial protocol
-
-On context or batch pressure, finish the current atomic record, flush the artifact, write a stable cursor, return `PARTIAL`, and do not summarize unprocessed records as completed.
+For independent workflows, workers may run in parallel. For a dependency chain, dispatch only ready steps.

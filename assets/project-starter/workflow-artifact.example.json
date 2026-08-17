@@ -1,0 +1,10 @@
+{
+  "workflow": "platform-build",
+  "step": "discovery",
+  "status": "PASS",
+  "deliverables": ["product/discovery.json"],
+  "checks": ["required fields present", "review completed"],
+  "receipts": [],
+  "metrics": {},
+  "approval": null
+}

@@ -1,89 +1,88 @@
 ---
 name: medical-growth-os
-description: Run resumable, state-driven, multi-stage medical-content and B2B-growth programs that connect topic intelligence, medical evidence, expert relationships, interviews, content production, compliance review, analytics, qualified leads, and revenue influence. Use when Codex is asked to build or operate “医见中国/China Med Lens”, a brain-health brand, a Medical Content OS/Medical Growth OS, a 30/90-day content program, a medical expert CRM, evidence-backed medical content, pharma/device BD, or any long-running workflow that must survive interruptions, use checkpoints, validate every stage, and continue across sessions.
+description: Engineer and operate an evidence-governed Medical Growth OS for “医见中国/China Med Lens”, brain-health brands, medical-content teams, expert networks, and pharma/device B2B growth. Trigger for requests to design or build the software platform; write a PRD or architecture; create database/API/UI/Agent workflows; run a 30/90-day implementation; research a medical-content topic; build Evidence Cards; manage expert CRM or interviews; produce or repurpose medical content; perform compliance review; connect content analytics to qualified leads and revenue; or resume any of these long-running tasks across sessions. Route each request to the smallest matching workflow. Do not trigger for personal diagnosis or treatment decisions, generic health Q&A, or ordinary non-medical copywriting.
 ---
 
 # Medical Growth OS
 
+Use this Skill as an engineering and operating harness, not as a static strategy document.
+
 <HARD-GATE>
-1. Always read external state before deciding the next action; never infer completion from chat history.
-2. Never publish, contact experts, quote commercially, approve medical claims, or process patient-level data without an explicit human approval step.
-3. Never mark a step complete until its declared artifact exists and the deterministic validator passes.
-4. Never retry blindly: pass `previous_issues` into the repair attempt. Escalate after 3 failed attempts.
-5. Never mix editorial conclusions with sponsor demands. Preserve evidence conclusions and disclose commercial relationships.
-6. Never create every module at once. Execute only the next state action and keep the first 90 days inside the MVP boundary.
+1. Run `workflow_router.py` before planning. Execute only the selected workflow unless the user explicitly requests a portfolio program.
+2. Run `doctor.py` before a workflow that needs external systems. Prefer an available native tool, then a connected MCP/app, then CLI/API, then browser UI.
+3. Read project state before every action. Never infer completion from chat history.
+4. Create the declared artifact, validate it, and record its hash before completing a step.
+5. Keep medical conclusions, R3/R4 compliance, expert outreach, pricing, proposals, patient-sensitive data, and publication behind named human gates.
+6. Keep editorial evidence independent from sponsor or sales demands.
+7. On failure, pass structured issues into the retry. After three failed attempts, block only the affected workflow and preserve other workflows.
 </HARD-GATE>
 
-## Operating principle
-
-Build a traceable loop:
-
-`Topic → Evidence → Expert → Interview → Content → Compliance → Publish record → Performance → Opportunity`
-
-Treat AI as a workflow participant, not the final medical or commercial authority. Prefer scripts for state, counting, schema checks, deduplication, and assembly. Use human judgment for medical conclusions, compliance approval, expert contact, pricing, proposals, patient data, and publication.
-
-## Start or resume
-
-1. Set `SKILL_ROOT` to this skill directory and `PROJECT_DIR` to the user's working directory.
-2. Read [references/product-contract.md](references/product-contract.md) and [references/workflow-states.md](references/workflow-states.md).
-3. Initialize once:
+## 1. Route the request
 
 ```powershell
-python "$SKILL_ROOT/scripts/os_state.py" init --project-dir "$PROJECT_DIR"
+python "$SKILL_ROOT/scripts/workflow_router.py" --request "$USER_REQUEST"
 ```
 
-4. On every session start:
+Read [references/trigger-routing.md](references/trigger-routing.md) for trigger precedence and [references/workflows-index.md](references/workflows-index.md) for workflow contracts.
+
+If the router returns `primary: null`, stop this Skill and handle the request with the appropriate general or clinical-information workflow.
+
+Supported workflows:
+
+| ID | Purpose |
+|---|---|
+| `platform-build` | Engineer the application: discovery, PRD, architecture, data, APIs, UI, Agents, integrations, QA, deployment |
+| `program-90d` | Run the staged 90-day MVP implementation and adoption program |
+| `topic-intelligence` | Build source registries, opportunity radar, and prioritized topic backlog |
+| `evidence-research` | Convert claims into reviewable Evidence Cards |
+| `expert-crm` | Build expert records, matching, relationship stages, and approved outreach drafts |
+| `interview-production` | Produce expert briefs, interview packs, capture plans, and post-interview handoff |
+| `content-factory` | Create master content and channel-specific derivatives |
+| `compliance-review` | Apply medical, advertising, platform, disclosure, and privacy gates |
+| `analytics-learning` | Import performance, evaluate hooks/retention, and update learning records |
+| `bd-revenue` | Build account intelligence, opportunities, proposals, and auditable content influence |
+
+## 2. Bootstrap or resume
 
 ```powershell
-python "$SKILL_ROOT/scripts/os_state.py" next --project-dir "$PROJECT_DIR"
+python "$SKILL_ROOT/scripts/scaffold_project.py" --project-dir "$PROJECT_DIR"
+python "$SKILL_ROOT/scripts/orchestrator.py" init --project-dir "$PROJECT_DIR" --workflow WORKFLOW_ID
+python "$SKILL_ROOT/scripts/orchestrator.py" next --project-dir "$PROJECT_DIR" --workflow WORKFLOW_ID
 ```
 
-Exit code `0` returns the next JSON action. Exit code `2` means all selected phases are complete.
+`next` returns one machine-readable action with required inputs, references, output path, human gate, and checker. Do not manually skip the action.
 
-5. Execute only the returned action. Load only the references listed in that action.
-6. Validate the artifact:
+## 3. Load only workflow-specific instructions
+
+- Software/platform engineering: [references/workflow-platform-build.md](references/workflow-platform-build.md)
+- 90-day program: [references/workflow-program-90d.md](references/workflow-program-90d.md)
+- Intelligence and evidence: [references/workflow-research.md](references/workflow-research.md)
+- Experts and interviews: [references/workflow-experts.md](references/workflow-experts.md)
+- Content and compliance: [references/workflow-content.md](references/workflow-content.md)
+- Analytics, BD, and revenue: [references/workflow-growth.md](references/workflow-growth.md)
+- MCP/apps/CLI/tool routing: [references/integration-matrix.md](references/integration-matrix.md)
+- Entities and cross-system IDs: [references/domain-model.md](references/domain-model.md)
+- Human approval boundaries: [references/human-gates.md](references/human-gates.md)
+- Verification and recovery: [references/verification-rules.md](references/verification-rules.md)
+- Worker/checker contracts: [references/agent-contracts.md](references/agent-contracts.md)
+
+## 4. Execute and verify
+
+Create the output at the exact path returned by `next`, then run:
 
 ```powershell
-python "$SKILL_ROOT/scripts/validate_artifact.py" --project-dir "$PROJECT_DIR" --step STEP_KEY
+python "$SKILL_ROOT/scripts/validate_artifact.py" --project-dir "$PROJECT_DIR" --workflow WORKFLOW_ID --step STEP_ID
+python "$SKILL_ROOT/scripts/orchestrator.py" set --project-dir "$PROJECT_DIR" --workflow WORKFLOW_ID --step STEP_ID --status PASS --output OUTPUT_PATH
 ```
 
-7. Record PASS or FAIL:
+For independent judgment, use a checker that returns issues only. For large batches, write the progress cursor and return `PARTIAL`. Resume only after structural validation.
 
-```powershell
-python "$SKILL_ROOT/scripts/os_state.py" set STEP_KEY --status PASS --output PATH --project-dir "$PROJECT_DIR"
-python "$SKILL_ROOT/scripts/os_state.py" set STEP_KEY --status FAIL --issues "ISSUES" --project-dir "$PROJECT_DIR"
-```
+## 5. Completion
 
-8. Print progress:
+A workflow is complete only when:
 
-```powershell
-python "$SKILL_ROOT/scripts/os_state.py" status --project-dir "$PROJECT_DIR"
-```
-
-## Execution model
-
-For substantial scans, research batches, or independent checks, dispatch bounded subagents when available. Give each subagent only: its role file, the required reference files, the target artifact path, the current state slice, and `previous_issues`. The orchestrator must not duplicate the subagent's work.
-
-Use the shared return contract from [references/agent-contracts.md](references/agent-contracts.md): `PASS`, `FAIL`, or `PARTIAL`. A checker reports issues but does not repair its own target. On `PARTIAL`, persist the cursor and resume from it.
-
-## Reference routing
-
-- Strategy, users, value proposition, MVP boundary: [product-contract.md](references/product-contract.md)
-- States, dependencies, gates, artifacts: [workflow-states.md](references/workflow-states.md)
-- Entities, fields, relations, attribution: [data-model.md](references/data-model.md)
-- Research, Evidence Cards, risk tiers: [evidence-compliance.md](references/evidence-compliance.md)
-- Columns, formats, interview and repurposing: [content-system.md](references/content-system.md)
-- Expert CRM, company CRM, BD and revenue influence: [commercial-system.md](references/commercial-system.md)
-- Deterministic and judgmental checks: [verification-rules.md](references/verification-rules.md)
-- Retry, reset and known failure patterns: [anti-patterns.md](references/anti-patterns.md)
-- Subagent prompts and structured returns: [agent-contracts.md](references/agent-contracts.md)
-
-## MVP success test
-
-Within 90 days, prove all three:
-
-1. Evidence-backed medical content is produced faster with lower human minutes per published asset.
-2. Every material medical claim is traceable to an Evidence Card and an approval record.
-3. Content generates or materially advances identifiable expert relationships or qualified commercial opportunities.
-
-Do not expand to a generic external SaaS until these three are supported by real records.
+- all selected steps pass deterministic validation;
+- required human approvals identify approver, decision, timestamp, and artifact hash;
+- external writes are verified in the destination system;
+- the workflow acceptance test in [references/workflows-index.md](references/workflows-index.md) passes;
+- state, artifacts, integration receipts, and logs remain sufficient to resume in a new conversation.

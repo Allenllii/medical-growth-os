@@ -1,4 +1,6 @@
 interface:
-  display_name: "医疗内容与商业增长 AI OS"
-  short_description: "可恢复、可验证地执行医疗内容、专家关系与B2B增长长程任务"
-  default_prompt: "使用 $medical-growth-os 启动或继续医疗内容与商业增长长程任务，先读取外部状态，再按门禁逐步执行和验证。"
+  display_name: "鍖荤枟澧為暱 OS 宸ョ▼鍖栧伐浣滄祦"
+  short_description: "鏋勫缓骞惰繍钀ュ彲鎭㈠銆佸彲楠岃瘉鐨勫尰鐤楀唴瀹逛笌鍟嗕笟澧為暱绯荤粺"
+  default_prompt: "Use $medical-growth-os to route this request to the smallest workflow, initialize project state, execute each gated step, and verify the resulting engineering or operating artifacts."
+policy:
+  allow_implicit_invocation: true

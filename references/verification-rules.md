@@ -1,36 +1,27 @@
-# Verification rules
+# Verification and recovery
+
+## Deterministic order
+
+1. artifact exists at declared path;
+2. syntax/schema pass;
+3. required values are non-empty and enums/types valid;
+4. IDs are unique and references resolve;
+5. upstream hashes match state;
+6. human-gate record binds to exact artifact hash;
+7. external write has a provider receipt;
+8. counts/reports derive from source records;
+9. workflow acceptance test passes.
 
 ## Severity
 
-- `CRITICAL`: privacy breach, unsupported medical conclusion, missing mandatory human approval, destructive state corruption. Stop immediately.
-- `MAJOR`: missing required artifact/field, broken evidence link, invalid status transition, claim drift. Reset paired generation/check step.
-- `MINOR`: wording, formatting, or optional metadata issue. Permit limited progress only when recorded.
+- CRITICAL: privacy leak, unsupported medical conclusion, approval bypass, destructive state corruption.
+- MAJOR: missing artifact/field/reference, invalid transition, claim drift, failed integration write.
+- MINOR: non-blocking wording/format/optional metadata.
 
-## Deterministic checks first
+## Recovery
 
-For every declared artifact verify:
-1. file exists and is non-empty;
-2. extension and syntax are valid;
-3. required fields/sections are present;
-4. IDs are unique and references resolve;
-5. required approval fields exist for the risk tier;
-6. state and artifact hashes agree;
-7. counts in reports match source records.
-
-Run `validate_artifact.py` before judgmental review.
-
-## Judgmental checks second
-
-Use a separate checker role for:
-- strategic fit and audience clarity;
-- evidence applicability and limitation handling;
-- interview quality;
-- content coherence and platform fit;
-- compliance ambiguity;
-- commercial usefulness without editorial compromise.
-
-The checker returns issues only. It must not repair the target in the same pass.
-
-## Completion
-
-A step passes only when deterministic checks pass and required judgmental/human gates are recorded. Final 90-day review must cite actual project files and raw metrics.
+- Retry with structured previous issues, never the same unmodified prompt.
+- Reset the failed producer/checker pair and all hash-dependent downstream steps.
+- Resume a batch only with a valid progress file and structurally valid partial artifact.
+- After three failures, mark only the workflow blocked and preserve logs/artifacts.
+- Do not claim completion from an assistant summary; state and validators decide.
