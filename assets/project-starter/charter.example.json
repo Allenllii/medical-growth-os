@@ -1,0 +1,6 @@
+{
+  "mission": "将医疗产业情报转化为可信内容、专家关系和可追踪商业机会",
+  "mvp_scope": ["topic", "evidence", "expert", "interview", "content", "compliance", "analytics", "opportunity"],
+  "owners": {"editor": "", "medical_reviewer": "", "commercial": "", "technical": ""},
+  "success_tests": ["降低单条内容人力时间", "医学主张可追溯", "产生或推进合格商业机会"]
+}

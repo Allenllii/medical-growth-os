@@ -1,0 +1,4 @@
+interface:
+  display_name: "医疗内容与商业增长 AI OS"
+  short_description: "可恢复、可验证地执行医疗内容、专家关系与B2B增长长程任务"
+  default_prompt: "使用 $medical-growth-os 启动或继续医疗内容与商业增长长程任务，先读取外部状态，再按门禁逐步执行和验证。"
